@@ -46,6 +46,7 @@ Windows에는 cron 대신 dev-base `win-headless.ps1`을 쓴다(tmt-cli #103). �
 - 실행: `pwsh -NoProfile -File <dev-base>/win-headless.ps1`. interval마다 repo별로 `tmt headless --once`를 같은 콘솔의 자식 pwsh로 띄운다. 그 repo의 이전 실행이 아직 돌고 있으면 건너뛴다. 출력은 `<repo>/.scratch/win-headless.log`에 이어 붙이고, 콘솔에는 시작·건너뜀·이전 실행의 exit와 마지막 줄만 찍는다.
 - 멈추기: Ctrl+C 또는 창 닫기. 같은 콘솔이라 자식 트리도 신호를 받는다. 러너는 끝날 때 아직 살아 있는 자식마다 `taskkill /T /F /PID <pid>`를 한다. 멈추지 않고 쉬게 하려면 repo에서 `tmt headless pause`.
 - 앨리스 어댑터: claude 기본, omp 가능. OpenCode는 위 2단계 규칙대로 쓰지 않는다.
+- 머신 제약: WSL이 깔린 머신이면 `~/.config/machine-context/local.md`에 "사용자 승인 없이 wsl.exe 또는 WSL 리소스에 접근하지 않는다. Linux 검증은 Linux 머신에서 한다."를 넣는다(소유자 승인 후). 턴이 Windows 체크아웃을 WSL에서 테스트하면 끝나지 않고 고아로 남는다(tmt-cli #170). 이 머신에서 헤드리스를 돈다는 것도 같은 파일에 적는다.
 
 문제가 생겼을 때 (러너 기능이 아니라 수동 절차):
 - 틱이 계속 `lockHeld`면 `tmt headless status`의 `lock` pid가 살아 있는 고아다. 확인 후 `taskkill /T /F /PID <pid>`. 죽은 pid의 lock은 다음 `tmt headless --once`가 지운다.
