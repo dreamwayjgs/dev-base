@@ -8,6 +8,7 @@
 - tmt-cli claude 워커용 설정 폴더(선택): `WORKER.md`. cron 토큰 갱신은 `./worker-token.sh`.
 - handoff 수명 규약(agent-rules #5) 도입: 기존 프로젝트는 `prompts/handoff-cleanup.md`(일회성, Step 사이). tmt 레이아웃(코드 repo + umbrella repo)·마이그레이션·공개 전환은 `prompts/tmt-umbrella.md`.
 - umbrella 프로젝트에 `tmt headless`(트래커 기반 자동 루프)를 켜는 절차: `prompts/tmt-headless-setup.md`(umbrella 전용). Windows는 cron 대신 `win-headless.ps1`(같은 문서 Windows 절).
+- (임시, 시험이 끝나면 이 줄과 세 파일을 함께 지운다) agent-rules·three-man-team `pstacked` 브랜치 시험: 적용 `prompts/temp-apply-pstacked.md`, 적용한 머신의 갱신은 `UPDATE.md` 대신 `prompts/temp-update-pstacked.md`, 되돌리기 `prompts/temp-undo-pstacked.md`.
 - 사용 피드백(선택, 소유자 동의 후): `prompts/feedback-report.md`. 리포트는 머신 로컬 `~/.config/dev-base-feedback/`에 쓰고, 원본(`.private.md`)은 public repo에 올리지 않는다.
 - 머신·repo에 걸친 절차는 이 repo에 둔다. agent-rules에는 규칙 내용과 build 도구만 둔다.
 - 공통 템플릿 배포 경로는 harness 무관 `~/.config/agent-rules/`다. dev-base 밖에서 build하면 아무것도 쓰지 않고 멈춘다.
