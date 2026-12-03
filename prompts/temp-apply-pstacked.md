@@ -17,6 +17,7 @@ Windows 실행 방식(pwsh 7, PATH 다시 읽기, `core.fileMode`)과 `~`·`<dev
    - 헤드리스: tmt 프로젝트(`tmt.json`에 `headless`가 있는 루트)마다 `tmt headless status`의 running이 비어 있다. 돌고 있으면 나에게 알리고 기다린다. 전역 규칙은 빌드 직후 새로 뜨는 모든 세션(헤드리스 턴 포함)에 적용되므로, 이 머신에서 헤드리스가 도는 프로젝트 목록을 보여주고 계속할지 나에게 묻는다.
 2. 전환: 두 repo에서 `git switch pstacked`(로컬 브랜치가 없으면 `origin/pstacked`를 추적하는 브랜치가 만들어진다) → `git pull --ff-only`. 두 repo HEAD 짧은 해시를 보고한다.
 3. 빌드 (`<dev-base>/agent-rules`에서, `UPDATE.md` 3단계와 같은 명령):
+   - 먼저 격리 테스트를 한 번 돌린다(모델 호출 없음, 실제 HOME에 쓰지 않음): Linux·macOS·WSL `bash tests/build-targets.sh`, Windows `pwsh -File tests\build-targets.ps1`. 전부 `PASS`가 아니면 빌드하지 않고 멈춘다.
    - Linux·macOS·WSL: `./build-claude-md.sh`
    - Windows: `pwsh -File .\build-rules.ps1`
    - 다른 Claude 계정 폴더는 `UPDATE.md` 3단계 마지막 항목대로 한다.

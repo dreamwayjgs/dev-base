@@ -10,6 +10,7 @@
 - 시작 전: `<dev-base>/agent-rules`·`<dev-base>/three-man-team`의 현재 브랜치를 본다. 둘 다 `pstacked`가 아니면 멈추고 보고한다(둘 다 `main`이면 "이 머신은 pstacked가 아님 — `UPDATE.md`를 쓰거나 `temp-apply-pstacked.md` 먼저", 한쪽만이면 그대로 보고). 브랜치를 바꾸지 않는다.
 - 1단계 pull: 두 repo는 `pstacked`에서 `git pull --ff-only`를 한다. 나머지 repo와 `<dev-base>`는 그대로 `main`.
 - 2단계: caveman·ponytail 매니페스트 ref를 올려야 하면 `pstacked`에 커밋하지 않는다. 멈추고 "main에서 올린 뒤 pstacked에 반영 필요"라고 보고한다.
+- 3단계 빌드: `pstacked`의 `build-rules.ps1 -TargetHome <다른 경로>`는 규칙·템플릿에 더해 로컬 스킬(`agent-rules/skills/`)도 그 경로에 복사한다. 매니페스트 스킬 설치를 건너뛰는 것은 같다.
 - 6단계 즉시 게이트: 두 repo의 `git status -sb`는 `pstacked...origin/pstacked`(ahead/behind 없음)가 PASS다. 다음 두 항목을 더한다.
   - `<dev-base>/agent-rules/skills/` 아래 폴더마다 `~/.agents/skills/<이름>/SKILL.md`가 있음
   - 생성된 전역 규칙 파일(이 harness 것)에 `### 작업 스킬 (필요할 때만 로드)` 절이 있음
