@@ -10,11 +10,11 @@ dev-base 피드백 리포트를 만들어줘. 리포트 파일 말고는 아무�
 Windows면 pwsh 7 기준으로 바꿔 실행한다. `~`는 `$HOME`이다.
 
 준비
-1. `~/.config/machine-context/local.md`가 있으면 읽고 실행 제약을 따른다. 머신 별칭(예: wsl-main, nas-1)이 거기 없으면 나에게 묻고, local.md에 적을지 묻는다. 서버 역할이 드러나는 별칭(nas 등)은 피한다.
+1. `~/.config/machine-context/exec.md`(실행 제약)와 `local.md`(머신 맥락)가 있으면 읽고 따른다. 머신 별칭(예: wsl-main, nas-1)이 거기 없으면 나에게 묻고, local.md에 적을지 묻는다. 서버 역할이 드러나는 별칭(nas 등)은 피한다.
 2. 대상 프로젝트를 정한다. local.md에 대상 프로젝트 목록(이름·경로)이 있으면 그것을 기본으로 제시하고, 없으면 나에게 묻는다(현재 작업 디렉터리가 프로젝트면 후보로 제시). 홈 전체를 탐색하지 않는다. 정한 목록을 local.md에 적을지 묻는다. dev-base 자체만 대상이어도 된다.
 
 수집 (내용 원문을 통째로 옮기지 않는다. 메타 정보와 1~2줄 인용만)
-3. 환경: 머신 별칭, OS, 이 세션의 harness·모델, 설치된 다른 harness(있으면 버전), `<dev-base>`와 그 아래 각 repo의 `git rev-parse --short HEAD`·`git status -sb` 첫 줄, `~/.config/agent-rules/three-man-team/SOURCE`의 `commit=`. 마지막 UPDATE 날짜·결과는 local.md에 기록이 있으면 쓰고 없으면 나에게 묻는다(모르면 "unknown").
+3. 환경: 머신 별칭, OS, 이 세션의 harness·모델, 설치된 다른 harness(있으면 버전), `<dev-base>`와 그 아래 각 repo의 `git rev-parse --short HEAD`·`git status -sb` 첫 줄. 마지막 UPDATE 날짜·결과는 local.md에 기록이 있으면 쓰고 없으면 나에게 묻는다(모르면 "unknown").
 4. 마찰: 이 세션에서 겪은 것 + 나에게 물어 받은 것. 항목마다 (무엇을 하려 했나 / 어떤 지침·절차·도구가 / 어떻게 막거나 어긋났나 / 어떻게 우회했나 / 근거 파일:줄)을 적는다. 종류: 지침 충돌, 지켜지지 않거나 우회된 규칙, 반복해서 다시 지시해야 했던 것, 절차 문서와 실제의 불일치, 불필요하게 비싼 단계.
 5. 사용 흔적: 이 세션과 내 답에서 확인되는 범위만. 실제로 로드·사용한 스킬, 역할, dev-base 절차(UPDATE·MIGRATE·WORKER·prompts/*). 확인 안 되는 것은 "unknown"으로 두고 추측하지 않는다. 세션 로그 파일은 뒤지지 않는다.
 6. 누적물 목록 (대상 프로젝트마다, 읽기만): `handoff*/`, `docs/`, `.tmt/`, 루트의 `*.md` 중 역할·지침 파일을 제외한 것, 그리고 1MB 이상인 git-ignored 폴더(`git status --ignored --porcelain`의 `!!` 디렉터리; `node_modules`·빌드 산출물·venv는 제외).

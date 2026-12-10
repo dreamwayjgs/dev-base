@@ -84,7 +84,7 @@ context_file: PROJECT.md
 1. `abc-tmt/`를 만들고 `git init`, private remote를 만든다(GitHub `gh repo create <owner>/abc-tmt --private`, GitLab은 `glab repo create`).
 2. umbrella `.gitignore`(`abc-tmt/.gitignore`): `abc/`, `.tmt/`, `tmt.json`, `.scratch/`, harness 로컬 설정(`.claude/settings.local.json`, `opencode.json` 등 비밀값 포함 파일).
 3. `abc/`에 코드 repo를 clone한다(없으면 새로 만든다).
-4. umbrella 루트에서 "three-man-team 세팅해줘". 전역 절차의 "프로젝트 루트"·`.gitignore`·`git` 대상은 모두 umbrella 루트로 읽는다(`abc/`는 건드리지 않는다). 필요하면 "operator 세팅해줘".
+4. dev-base 세션에서 "`<abc-tmt 경로>`에 three-man-team 세팅해줘"(`prompts/tmt-setup.md`, 필요하면 Oz 포함). 절차의 "프로젝트 루트"·`.gitignore`·`git` 대상은 모두 umbrella 루트로 읽는다(`abc/`는 건드리지 않는다).
 5. PROJECT.md 첫 절과 manifest.md를 위 예시대로 채운다.
 6. umbrella 루트에서 `tmt init --apply`(스코프가 여럿이면 `--handoff-dir` 반복).
 7. 코드 repo `CLAUDE.md`는 외부 기여자 관점으로 쓴다. tmt 운영 내용은 PROJECT.md에만 둔다.
@@ -129,6 +129,6 @@ context_file: PROJECT.md
 
 ## 후속 (이 문서 밖)
 
-- 전역 규칙(agent-rules): "three-man-team 세팅해줘" 절차 앞에 umbrella 루트에서 실행한다는 한 줄과 이 문서 링크, 역할 파일의 test fingerprint "repo root"가 코드 repo 루트라는 문구를 넣는다. 포크 템플릿에는 umbrella 뼈대 파일을 두지 않는다(PROJECT.md·`.gitignore`는 프로젝트 소유이고, 템플릿 소유 파일을 늘리면 sync 범위가 넓어진다).
+- 셋업 절차(`prompts/tmt-setup.md`, 2026-12-10 전 전역 규칙): umbrella 루트에서 실행한다는 한 줄과 이 문서 링크, 역할 파일의 test fingerprint "repo root"가 코드 repo 루트라는 문구를 넣는다. 포크 템플릿에는 umbrella 뼈대 파일을 두지 않는다(PROJECT.md·`.gitignore`는 프로젝트 소유이고, 템플릿 소유 파일을 늘리면 sync 범위가 넓어진다).
 - `new-setup.md`(포크 템플릿): manifest.md에 `layout`·`umbrella`·`repo` 필드를 쓰라는 한 줄만.
 - 상류 변경 자동 감지는 tmt-cli 후보 기능이다. 지금은 위 수동 절차다.
