@@ -3,6 +3,7 @@
 서로 얽힌 세 repo를 한 세션에서 함께 보기 위한 작업 공간이다. 이 폴더 자체는 manifest repo(GitHub `dreamwayjgs/dev-base`, public)로 이 지침·`repos.txt`·`bootstrap.sh`·`worker-token.sh`·`win-headless.ps1`과 머신 절차 문서(`MIGRATE.md`·`UPDATE.md`·`WORKER.md`·`prompts/`)만 추적한다. 세 repo는 `.gitignore`로 제외된 독립 clone이며 서브모듈이 아니다. 커밋·push는 각 repo 안에서 따로 하고, 각 repo의 `CLAUDE.md` 규칙을 따른다.
 
 - 언어: 소유자와의 대화·보고는 한국어로 한다(소유자 결정 2026-12-11). 커밋 메시지와 repo 문서는 기존대로 둔다.
+- postie: `mcp__postie__*` 도구가 있으면 새 세션마다(`/clear` 포함) 첫 답 전에 `register("dev-base")`를 한다.
 - dev-base 위치: 현재 clone 폴더가 기준이다. 정해진 기본 경로는 없고 옮기자고 하지 않는다. 처음 쓰는 머신이면 `~/.config/machine-context/local.md`에 dev-base 위치를 기록할지 물어본다.
 - 새 머신: 이 repo를 clone한 뒤 `./bootstrap.sh [name...]` (없는 repo만 clone, upstream remote 설정). 기존 clone이 있는 머신은 `MIGRATE.md` 절차를 따른다.
 - 설정 변경 반영: 각 머신에서 `UPDATE.md` (pull → 스킬 설치 → 검증).
