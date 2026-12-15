@@ -20,9 +20,11 @@ Windows에서 `git diff`가 내용 없이 `old mode 100755`/`new mode 100644`만
    - 같으면 그대로 간다.
    - 같은 major의 더 새 태그면: 그 줄 ref와 머리 주석의 버전을 그 태그로 올리고, ponytail이면 `opencode-plugins/ponytail-v2/README.md`의 npm 버전도 같이 올려 agent-rules에 커밋한다. push는 내 승인 후.
    - major가 다르면 멈추고 보고한다. 매니페스트·플러그인 모두 올리지 않는다.
+   플러그인이 아예 없으면(새 머신. `claude plugin list`로 확인) 설치할지 나에게 묻는다. 동의하면 `claude plugin marketplace add <매니페스트의 repo>` → `claude plugin install <이름>@<이름>`으로 설치하고 아래 update 대신 버전 확인부터 이어간다. 동의하지 않으면 그 플러그인 항목은 `N/A`로 적는다.
    그다음 `claude plugin marketplace update <이름>` → `claude plugin update <이름>@<이름>` 후 설치된 플러그인 버전이 매니페스트 ref와 같은지 확인한다. 다르면(마켓플레이스가 태그보다 늦는 등) 멈추고 보고.
    ponytail 5.3 이상이면 band·ledger를 끈다 (`agent-rules/claude-settings.md` §5-1): `claude plugin configure ponytail@ponytail`에서 ledger가 설정 안 됨이면 `echo '{"ledger":"false"}' | claude plugin configure ponytail@ponytail --values-stdin`, `~/.claude/.ponytail-band`가 없으면 내용 `off`로 만든다. 다른 Claude 계정 폴더도 ponytail 플러그인이 켜져 있으면 같은 처리를 그 `CLAUDE_CONFIG_DIR`로 한다.
    caveman 버전이 맞으면 `~/.claude/plugins/cache/caveman/caveman/<version>/src/hooks/`의 `package.json`·`caveman-config.js`·`caveman-parse.js`·`caveman-activate.js`·`caveman-mode-tracker.js`·`caveman-stats.js`·`caveman-statusline.sh`·`caveman-statusline.ps1`·`cavecrew-model-overrides.js`를 `~/.claude/hooks/`에 덮어쓴다 (statusline 배지용). 목록은 같은 폴더 `install.ps1`의 `$HookFiles`와 같다. 다르면 그 목록을 따르고 보고한다 — 빠진 형제 파일이 있으면 훅이 "install is incomplete"를 내고 기능을 줄여 돈다.
+   `~/.claude/settings.json`의 `statusLine`이나 그것이 부르는 스크립트(`~/.claude/statusline.*`)가 버전별 플러그인 폴더(`plugins/cache/caveman/caveman/<version>/`)를 가리키면 플러그인을 올린 뒤 배지가 사라진다. 내 승인 후 `~/.claude/hooks/`의 사본을 가리키게 고친다.
 3. 스킬 설치 (`<dev-base>/agent-rules`에서):
    - Linux·macOS·WSL: `./install-skills.sh`
    - Windows: `pwsh -File .\install-skills.ps1`. bash 셸에서 실행 중이어도(예: Claude Code의 Git Bash) ps1을 쓴다. pwsh 7이 없으면 멈추고 보고. 실행 정책 오류가 나면 `-ExecutionPolicy Bypass`를 붙인다.
