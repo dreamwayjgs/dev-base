@@ -23,6 +23,8 @@
 | `three-man-team/` | GitHub `dreamwayjgs/three-man-team` (public 포크, `upstream` = 원본) | 역할 템플릿. 이 clone이 정본. 셋업·동기화가 이 clone의 `templates/`를 직접 복사한다. 포크 push 규칙은 agent-rules `CLAUDE.md`를 따른다 |
 | `tmt-cli-tmt/` | GitHub `dreamwayjgs/tmt-cli-tmt` (private) | tmt-cli의 tmt umbrella(2026-11-02 전환, `prompts/tmt-umbrella.md`): 역할 파일·handoff·PROJECT.md·`issues/`. 역할 세션은 여기서 연다 |
 | `tmt-cli-tmt/tmt-cli/` | GitHub `dreamwayjgs/tmt-cli` | 역할 세션 오케스트레이터 CLI(코드 repo, umbrella 안의 독립 clone). 전역 `tmt`는 이 폴더의 깨끗한 `main`을 tarball로 설치한 것이다(`npm run install-global`, tmt-cli#75). `tmt init` 마커 블록·CLI 계약만 소유 |
+| `tmt-cli-go-tmt/` | GitHub `dreamwayjgs/tmt-cli-go-tmt` (private) | tmt-cli Go 포팅의 tmt umbrella(2026-12-16~): 역할 파일·handoff·PROJECT.md. 역할 세션은 여기서 연다 |
+| `tmt-cli-go-tmt/tmt-cli-go/` | GitHub `dreamwayjgs/tmt-cli-go` (private) | tmt-cli의 Go 포팅(진행 중, 코드 repo). 전역 `tmt`는 아직 TS판이다 |
 
 의존 방향: 역할 파일 문구 변경 → agent-rules(이슈) → 포크 템플릿. tmt-cli는 역할 파일·포크를 직접 고치지 않는다.
 
